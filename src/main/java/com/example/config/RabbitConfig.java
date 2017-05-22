@@ -1,0 +1,20 @@
+package com.example.config;
+
+import org.springframework.amqp.core.Queue;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+
+@Configuration
+public class RabbitConfig {
+    @Bean
+    public Queue requestQueue() {
+        return new Queue("exam.request");
+    }
+
+    @Bean
+    public Queue responseQueue() {
+        return new Queue("exam.response");
+    }
+
+}
