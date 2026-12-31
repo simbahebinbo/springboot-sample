@@ -1,0 +1,55 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: sample-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: example
+      MYSQL_USER: pig
+      MYSQL_PASSWORD: pig123
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "13306:3306"
+    volumes:
+      - sample-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    container_name: sample-redis
+    ports:
+      - "16379:6379"
+    volumes:
+      - sample-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: sample-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: sample
+      RABBITMQ_DEFAULT_PASS: sample123
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - sample-rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  sample-mysql-data:
+  sample-redis-data:
+  sample-rabbitmq-data:

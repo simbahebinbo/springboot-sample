@@ -1,6 +1,8 @@
-//package com.example.service;
-//
-//
-//public interface PersonService {
-//    Boolean existsByIDNum(String id_num);
-//}
+package com.example.service;
+
+/**
+ * 人员服务接口
+ */
+public interface PersonService {
+    Boolean existsByIDNum(String idNum);
+}

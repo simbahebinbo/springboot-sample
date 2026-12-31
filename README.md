@@ -2,71 +2,65 @@
 
 -   技术栈：
 
-    JDK 25、Spring Boot 4.2.1、Gradle 9.9.4（依赖版本集中管理在 gradle/libs.versions.toml）
+    JDK 25、Spring Boot 4.2.1、Gradle 9.9.4（依赖版本集中管理在 gradle/libs.versions.toml，不使用 BOM）
 
--   启动：
+-   基础设施（Docker）：
 
-    运行server工程的Application即可启动
-    
-    
-* Instructions:
-    运行系统： ubuntu 18.04
-    安装gradle：
+    MySQL 8.4、Redis 8、RabbitMQ 4（含管理台），定义在 docker-compose.yml
 
+## 启动
+
+1. 启动基础设施：
 
 ```
-   $ sudo apt install gradle
+$ docker compose up -d
 ```
 
+2. 编译、打包：
 
-启动后端：
-        进入settings.gradle所在目录，执行命令：
+```
+$ ./gradlew clean build
+```
 
-        ```
-        $ gradle wrapper
-        ```
+3. 运行：
 
-        编译、打包：
-        ```
-        $ ./gradlew clean build
-        ```
+```
+$ java -jar build/libs/sample-1.0.0.jar
+```
 
-        打包的jar包已经包含web子项目的输出内容.
+或者
 
-        运行:
-        进入settings.gradle所在目录，执行命令：
-        ```
-        $ ./gradlew bootRun
-        ```
+```
+$ ./gradlew bootRun
+```
 
-        或者
+应用监听 18899 端口。
 
-        ``` 
-        $ java -jar build/libs/sample-1.0.0.jar
-        ```
+## 测试
 
+```
+$ ./gradlew test
+```
 
+集成测试覆盖：JPA 与缓存、Redis Hash 仓储、异步任务、RabbitMQ 端到端（发布请求、监听处理、取回响应）。
+运行测试前需先通过 docker compose 启动基础设施。
 
+## 功能入口
 
+- 首页：http://localhost:18899/ 返回 Hello World
+- Druid 监控：http://localhost:18899/druid/ 用户名 admin，密码 123
+- RabbitMQ 管理台：http://localhost:15673/ 用户名 sample，密码 sample123
 
-此时启动后端，后端监听8899端口
+MQ 请求响应（交换机 exam_request，路由键 exam.request，响应进入队列 exam.response）：
 
-        
+input:
 
-访问方式：
-input: 
-{"sn": "111111",       
- "id_num":"420411197804162117"
-} 
-    
-output: 
-{
-  "sn": "111111",
-  "status_code": 0,
-  "status_info":""  
-}
+```json
+{"sn": "111111", "id_num": "420411197804162117"}
+```
 
-浏览器中, 打开 http://IP:PORT/druid/login.html， 输入用户名：admin，密码：123 进入监控界面
+output:
 
-打开 http://IP:PORT/  进入网页
-
+```json
+{"sn": "111111", "status_code": 0, "status_info": "正常"}
+```
