@@ -2,7 +2,7 @@
 
 -   技术栈：
 
-    JDK 25、Spring Boot 4.2.1、Gradle 9.9.4（依赖版本集中管理在 gradle/libs.versions.toml，不使用 BOM）
+    JDK 25、Spring Boot 4.2.1、Gradle 9.9.4（依赖版本集中管理在 gradle/libs.versions.toml）
 
 -   基础设施（Docker）：
 
