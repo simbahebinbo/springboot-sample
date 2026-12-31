@@ -10,6 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -29,12 +30,12 @@ class AsyncTaskTest {
     private PersonRepository personRepository;
 
     @Test
-    void doTaskQueryReturnsAsyncResult() throws Exception {
+    void doTaskQueryReturnsAsyncResult() {
         personRepository.save(new Person(ID_NUM, "王五", "13700137000"));
 
         CompletableFuture<Boolean> future = taskPerson.doTaskQuery(ID_NUM);
 
-        Boolean result = future.get(10, TimeUnit.SECONDS);
+        Boolean result = assertDoesNotThrow(() -> future.get(10, TimeUnit.SECONDS), "异步任务不应抛出异常");
         assertNotNull(result, "异步任务应返回结果");
         assertEquals(Boolean.TRUE, result, "已存在的身份证号查询结果应为 true");
     }
