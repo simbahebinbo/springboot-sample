@@ -2,7 +2,7 @@ package com.example.rabbit;
 
 import com.example.async.TaskPerson;
 import com.example.bean.Verdict;
-import com.example.toolkit.ConvertUtil;
+import com.example.toolkit.ConvertHelper;
 import com.google.gson.reflect.TypeToken;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,11 +22,11 @@ public class Receiver {
 
     private final Sender sender;
     private final TaskPerson taskPerson;
-    private final ConvertUtil convertUtil;
+    private final ConvertHelper convertHelper;
 
     @RabbitListener(queues = "exam.request")
     public void process(String inputString) {
-        Map<String, String> params = convertUtil.fromJson(inputString, new TypeToken<Map<String, String>>() {
+        Map<String, String> params = convertHelper.fromJson(inputString, new TypeToken<Map<String, String>>() {
         }.getType());
         if (params == null) {
             log.warn("请求消息解析失败。原文：{}", inputString);
@@ -51,6 +51,6 @@ public class Receiver {
         v.setStatus_info("正常");
 
         //返回结果发送
-        sender.send(convertUtil.toJson(v));
+        sender.send(convertHelper.toJson(v));
     }
 }

@@ -1,5 +1,3 @@
-// 样例程序：JDK 25 + Spring Boot 4.2.1，不使用 BOM，依赖版本集中管理在 gradle/libs.versions.toml
-
 plugins {
     id 'java'
     alias(libs.plugins.spring.boot)

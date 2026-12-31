@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
  * 转换工具：字节与字符串、对象与 JSON 之间的转换
  */
 @Component
-public class ConvertUtil {
+public class ConvertHelper {
 
     private static final Gson GSON = new Gson();
 
