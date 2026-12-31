@@ -1,15 +1,25 @@
-target/
+# 构建输出
+build/
+out/
 bin/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-.settings
-.classpath
-.project
+target/
+
+# Gradle 本地缓存（gradle/wrapper/ 目录除外，wrapper 需要提交）
+.gradle/
+
+# IDE
 .idea/
 *.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

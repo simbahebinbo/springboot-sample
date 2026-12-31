@@ -1,0 +1,49 @@
+// 样例程序：JDK 25 + Spring Boot 4.2.1，不使用 BOM，依赖版本集中管理在 gradle/libs.versions.toml
+
+plugins {
+    id 'java'
+    alias(libs.plugins.spring.boot)
+}
+
+group = 'com.example.sample'
+version = '1.0.0'
+
+// 统一使用 JDK 25
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+}
+
+dependencies {
+    implementation libs.spring.boot.starter.web
+    implementation libs.spring.boot.starter.data.redis
+
+    implementation libs.commons.lang3
+    implementation libs.commons.io
+    implementation libs.gson
+
+    compileOnly libs.lombok
+    annotationProcessor libs.lombok
+    testCompileOnly libs.lombok
+    testAnnotationProcessor libs.lombok
+
+    testImplementation libs.spring.boot.starter.test
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+springBoot {
+    mainClass = 'com.example.Application'
+}

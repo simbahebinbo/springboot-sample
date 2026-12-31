@@ -1,0 +1,19 @@
+# 版本号集中管理：所有依赖与插件的版本统一定义在此处
+[versions]
+springBoot = "4.2.1"
+lombok = "1.18.48"
+commonsLang3 = "3.22.0"
+commonsIo = "2.22.0"
+gson = "2.15.0"
+
+[libraries]
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springBoot" }
+spring-boot-starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis", version.ref = "springBoot" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "springBoot" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commonsLang3" }
+commons-io = { module = "commons-io:commons-io", version.ref = "commonsIo" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
